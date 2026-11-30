@@ -1249,8 +1249,8 @@ details#stat summary{font-family:var(--f-display);font-size:14px;color:var(--ink
     clearStage(); hud('kael', '챕터 1 · 노동자를 구할 것인가?', 1);
     addHeading('K04 · 노동자를 구할 것인가?');
     addText('경보! 격벽이 떨어져 노동자 노아가 깔렸다.');
-    addText('이안: "침입자가 외곽 통로로 도망쳤어. 지금 쫓아야 해!"');
-    addText('노아: "으윽... 살려 주세요... 다리가 안 움직여요."');
+    addText('이안: "침입자가 외곽으로 갔어. 쫓아야 해."');
+    addText('노아: "다리가 안 움직여요. 도와주세요."');
     var c = await choose([
       { key: 'save', label: '노아를 구한다', hint: '침입자를 놓칠 수 있다' },
       { key: 'chase', label: '침입자를 쫓는다', hint: '노아를 두고 간다' }
@@ -1258,18 +1258,18 @@ details#stat summary{font-family:var(--f-display);font-size:14px;color:var(--ink
     if (c === 'save') {
       state.noa = 'rescued'; chg('trust', 1);
       tag('W1', '노아를 구조, 노동자 신뢰 획득');
-      addText('카엘은 격벽을 들어 올려 노아를 끌어낸다. 노아는 숨을 몰아쉬며 카엘의 얼굴을 기억에 새긴다. 침입자는 이미 멀리 사라졌다.', 'res');
-      addText('노아: "당신... 보안국 사람이잖아요. 왜 나를..."');
-      addText('카엘: "움직이지 마. 지금은 살아 있는 게 먼저야."');
+      addText('카엘이 격벽을 들어 노아를 꺼낸다. 침입자는 이미 사라졌다.', 'res');
+      addText('노아: "감사합니다.. 이 은혜는 잊지 않을게요!"');
+      addText('카엘: "…그런데 침입자는 어떡하지?"');
     } else {
       state.noa = 'injured'; chg('truth', 1); chg('risk', 1); chg('trust', -1);
       tag('W2', '침입 흔적 확보, 노아 부상과 불신');
-      addText('카엘은 노아를 뒤로하고 외곽 통로까지 침입자의 흔적을 쫓는다. 결정적인 흔적은 얻었지만, 뒤에서 노아의 신음이 들린다.', 'res');
-      addText('이안: "놓치지 마, 카엘! 저쪽이야!"');
-      addText('노아: "(신음) 가지... 마요..."');
+      addText('카엘은 노아를 두고 침입자의 흔적을 쫓는다. 단서는 얻었지만 뒤에서 신음이 들린다.', 'res');
+      addText('이안: "저쪽이야, 카엘."');
+      addText('노아: "가지 마세요..."');
     }
-    addText('레온: "카엘, 현장 보고는 내게 직접 올려라. 외부에는 단순 오류로 발표할 거다."');
-    addText('카엘: "...알겠습니다, 국장님."');
+    addText('레온: "보고는 내게 직접 올려라. 외부에는 단순 오류로 발표한다."');
+    addText('카엘: "알겠습니다."');
     await cont();
   }
 
